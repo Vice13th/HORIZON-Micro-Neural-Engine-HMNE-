@@ -33,3 +33,7 @@ Severity: **S1** blocks a gate · **S2** fix before the code is reused beyond th
 - Static analysis was limited to GCC's warnings and `-fanalyzer` (clang, cppcheck and clang-tidy are not installed).
 - The Python cross-check shares my reading of the container layout with the C runner, so it catches arithmetic, UB and encoding errors, not a wrong layout spec.
 - The repo's firmware and Android code were read at README level, not audited.
+
+## Current HMNE 1.3 checkpoint
+
+See [integration report](docs/HANDOFF_HMNE13_2026-12-22.md) and [Horizon source](https://github.com/Vice13th/Horizon/commit/ab8b486091106c10cda3f57261e16e800b23a035). Independent FP32 trainer: 20/20 physical trials, 2612 ms; INT8 unchanged. TCP repeated tests passed 3/3; BLE reconnect timeout remains open. Earlier CP003 status is historical.

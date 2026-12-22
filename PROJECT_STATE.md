@@ -81,3 +81,7 @@ VK_FP32_REF=/path/to/hmne_xor_ref.c bash verification/run_fixture_checks.sh … 
 g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -Ifirmware/esp32-horizon-coprocessor/protocol \
     firmware/tests/host/FrameCodecTest.cpp firmware/esp32-horizon-coprocessor/protocol/FrameCodec.cpp
 ```
+
+## Current HMNE 1.3 checkpoint
+
+See [integration report](docs/HANDOFF_HMNE13_2026-12-22.md) and [Horizon source](https://github.com/Vice13th/Horizon/commit/ab8b486091106c10cda3f57261e16e800b23a035). Independent FP32 trainer: 20/20 physical trials, 2612 ms; INT8 unchanged. TCP repeated tests passed 3/3; BLE reconnect timeout remains open. Earlier CP003 status is historical.

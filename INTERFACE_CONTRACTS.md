@@ -17,3 +17,7 @@ Public seam: run_probe(link, heartbeats, timeout_s, pings, log). Link adapter pr
 - Tests cross the same seam using bounded fake adapters. No host-only test qualifies a physical board.
 
 Rollback: restore esp32_probe.py from evidence/cp002-baseline/esp32_probe.py; remove only this increment's new tests after review. Historical fixture and binaries remain unchanged.
+
+## Current HMNE 1.3 checkpoint
+
+See [integration report](docs/HANDOFF_HMNE13_2026-12-22.md) and [Horizon source](https://github.com/Vice13th/Horizon/commit/ab8b486091106c10cda3f57261e16e800b23a035). Independent FP32 trainer: 20/20 physical trials, 2612 ms; INT8 unchanged. TCP repeated tests passed 3/3; BLE reconnect timeout remains open. Earlier CP003 status is historical.

@@ -198,7 +198,7 @@ class UnsupportedPayload(PayloadError):
 
 
 def parse_capabilities(p):
-    """Parse only the exact firmware-1.0/1.2 CAPABILITIES contract (17 bytes)."""
+    """Parse only the exact firmware-1.0/1.2/1.3 CAPABILITIES contract (17 bytes)."""
     if not isinstance(p, (bytes, bytearray, memoryview)):
         raise PayloadError("CAPABILITIES payload must be bytes")
     if len(p) != 17:
@@ -206,7 +206,7 @@ def parse_capabilities(p):
     protocol_version, fw_major, fw_minor = p[0], p[1], p[2]
     if protocol_version != PROTOCOL_VERSION:
         raise UnsupportedPayload(f"unsupported protocol version {protocol_version}")
-    if (fw_major, fw_minor) not in ((1, 0), (1, 2)):
+    if (fw_major, fw_minor) not in ((1, 0), (1, 2), (1, 3)):
         raise UnsupportedPayload(f"unsupported firmware {fw_major}.{fw_minor}")
     if p[10] not in (0, 1):
         raise PayloadError(f"invalid Wi-Fi AP enabled flag {p[10]}")
@@ -340,7 +340,7 @@ class FakeDevice:
 
 # ----------------------------------------------------------------------------------------------- probe
 UNAVAILABLE = {
-    "chip_model": "not reported by firmware 1.0/1.2 (esptool chip_id, or ESP.getChipModel() in a future CAPABILITIES)",
+    "chip_model": "not reported by firmware 1.0/1.2/1.3 (esptool chip_id, or ESP.getChipModel() in a future CAPABILITIES)",
     "chip_revision_full": "the firmware sends only the low 8 bits of ESP.getChipRevision() (see notes)",
     "psram": "not reported",
     "largest_free_heap_block": "not reported (firmware sends total free heap only)",
@@ -605,7 +605,7 @@ def run_probe(link, heartbeats=3, timeout_s=20.0, pings=5, log=print, monotonic=
 def print_summary(r, log=print):
     l, d = r["link"], r["device"]
     log("\n=== HMNE G02 probe summary ===")
-    log(f"overall: {r['status']} · evidence: {r['evidence_mode']}")
+    log(f"overall: {r['status']} Â· evidence: {r['evidence_mode']}")
     if "hello_to_capabilities_ms" in l:
         log(f"HELLO -> supported CAPABILITIES: {l['hello_to_capabilities_ms']} ms")
     if "ping_rtt_ms" in l:

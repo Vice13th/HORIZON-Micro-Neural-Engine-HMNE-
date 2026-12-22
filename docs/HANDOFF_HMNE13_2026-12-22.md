@@ -1,0 +1,8 @@
+# HMNE 1.3 integrated checkpoint — 2026-12-22
+
+- Firmware 1.3 flashed and verified; FP32 2-4-1 independent XOR trainer, 20/20 seeds passed in 2612 ms; training slices 1057292 us; free heap 126756 B, minimum 126136 B during training. Existing INT8 fixture unchanged: CRC32 3eb912d8 over 65536 logits and 135 direct comparisons passed.
+- Android 2.0.0-alpha.2 installed with Neural Lab panel first in Fusion Lab; 835 unit tests passed, 3 skipped, 0 failures; lint 0 errors, 42 warnings, 4 hints. APK SHA256 de4475c47f3cdb0e3ee5a9db6202f82218aa459c49c5a18f4a4739011cc42899.
+- TCP and BLE initial physical tests passed. Repeated TCP 3/3 passed; first repeated BLE test timed out, remaining cycles not executed. Not a soak or independent-power qualification. Read-only diagnostics only; authentication, remote training control, persistence and FP32-to-INT8 promotion remain open.
+- GNSS/DR evidence: see N01_N02_VALIDATION_2026-12-22.md. No independent field accuracy claim. Fusion ZIP bounds implemented; producer consistency remains open.
+- Firmware binary and rollback backups contain private configuration and are excluded from public artifacts. Build from source using local secrets.h and default ESP32 partition. APK debug artifact is not a production release.
+- Next: reproduce BLE timeout, isolate GATT/firmware lifecycle, authenticate before mutation, then training control, live metrics and persistence. Wolfram development only.
