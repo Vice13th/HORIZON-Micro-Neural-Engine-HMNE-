@@ -198,7 +198,7 @@ class UnsupportedPayload(PayloadError):
 
 
 def parse_capabilities(p):
-    """Parse only the exact firmware-1.0 CAPABILITIES contract (17 bytes)."""
+    """Parse only the exact firmware-1.0/1.2 CAPABILITIES contract (17 bytes)."""
     if not isinstance(p, (bytes, bytearray, memoryview)):
         raise PayloadError("CAPABILITIES payload must be bytes")
     if len(p) != 17:
@@ -206,7 +206,7 @@ def parse_capabilities(p):
     protocol_version, fw_major, fw_minor = p[0], p[1], p[2]
     if protocol_version != PROTOCOL_VERSION:
         raise UnsupportedPayload(f"unsupported protocol version {protocol_version}")
-    if (fw_major, fw_minor) != (1, 0):
+    if (fw_major, fw_minor) not in ((1, 0), (1, 2)):
         raise UnsupportedPayload(f"unsupported firmware {fw_major}.{fw_minor}")
     if p[10] not in (0, 1):
         raise PayloadError(f"invalid Wi-Fi AP enabled flag {p[10]}")
@@ -340,7 +340,7 @@ class FakeDevice:
 
 # ----------------------------------------------------------------------------------------------- probe
 UNAVAILABLE = {
-    "chip_model": "not reported by firmware 1.0 (esptool chip_id, or ESP.getChipModel() in a future CAPABILITIES)",
+    "chip_model": "not reported by firmware 1.0/1.2 (esptool chip_id, or ESP.getChipModel() in a future CAPABILITIES)",
     "chip_revision_full": "the firmware sends only the low 8 bits of ESP.getChipRevision() (see notes)",
     "psram": "not reported",
     "largest_free_heap_block": "not reported (firmware sends total free heap only)",

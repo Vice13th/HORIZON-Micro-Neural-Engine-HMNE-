@@ -140,6 +140,9 @@ class PayloadContractTests(unittest.TestCase):
         self.assertEqual(128, decoded["max_payload_bytes"])
         self.assertEqual(2, decoded["wifi_ap_stations"])
 
+    def test_firmware_12_capabilities_decodes_supported_layout(self):
+        self.assertEqual("1.2", probe.parse_capabilities(valid_capabilities(firmware_minor=2))["firmware_version"])
+
     def test_capabilities_rejects_non_exact_lengths_and_non_bytes(self):
         for length in (0, 1, 16, 18, 128):
             with self.subTest(length=length), self.assertRaises(probe.PayloadError):
